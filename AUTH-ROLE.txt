@@ -1,0 +1,14 @@
+FITUR LOGIN DAN HAK AKSES
+
+Role:
+- admin: melihat pengguna, seluruh menu, seluruh transaksi; dapat menambah menu dan mengubah status transaksi.
+- pembeli: registrasi mandiri, melihat menu, checkout, pesanan disimpan terkait id_user.
+- penjual: melihat menu milik tokonya, menambah menu pada tokonya, melihat pesanan toko dan memperbarui status pesanan terkait tokonya.
+
+Keamanan:
+- Password menggunakan password_hash/password_verify.
+- Session PHP dengan session_regenerate_id setelah login.
+- Endpoint sensitif memeriksa role di sisi server.
+- Registrasi publik hanya membuat role pembeli.
+- Setup akun demo hanya dapat berjalan jika tabel users masih kosong.
+- Hapus setup-akun-demo.php setelah digunakan.
