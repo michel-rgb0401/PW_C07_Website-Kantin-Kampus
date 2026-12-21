@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Kantin Kampus</title>
+<link rel="stylesheet" href="css/style.css?v=20261216">
+</head>
+<body>
+<section id="auth-panel" class="auth-wrap">
+  <h1>🍽️ Kantin Kampus</h1>
+  <p class="auth-subtitle">Pilih menu login sesuai peran akunmu.</p>
+
+  <div id="login-role-menu" class="role-tabs" role="tablist" aria-label="Pilih role login">
+    <button type="button" class="role-tab aktif" data-login-role="pembeli" role="tab" aria-selected="true">
+      <span class="role-tab-icon">🛒</span>
+      <span>Pembeli</span>
+    </button>
+    <button type="button" class="role-tab" data-login-role="penjual" role="tab" aria-selected="false">
+      <span class="role-tab-icon">🍳</span>
+      <span>Penjual</span>
+    </button>
+    <button type="button" class="role-tab" data-login-role="admin" role="tab" aria-selected="false">
+      <span class="role-tab-icon">🛡️</span>
+      <span>Admin</span>
+    </button>
+  </div>
+
+  <p id="login-role-desc" class="role-desc">
+    Masuk sebagai <b>Pembeli</b> untuk memesan menu kantin dan melihat riwayat pesanan.
+  </p>
+
+  <form id="login-form">
+    <label for="login-email">Email</label>
+    <input id="login-email" type="email" required autocomplete="username" placeholder="nama@email.com">
+    <label for="login-password">Password</label>
+    <input id="login-password" type="password" required autocomplete="current-password" placeholder="Masukkan password">
+    <button id="login-submit" class="btn btn-full" type="submit">Masuk sebagai Pembeli</button>
+  </form>
+
+  <form id="register-form" hidden>
+    <label for="reg-name">Nama lengkap</label>
+    <input id="reg-name" required maxlength="100" placeholder="Contoh: Budi Santoso">
+    <label for="reg-email">Email</label>
+    <input id="reg-email" type="email" required placeholder="nama@email.com">
+    <label for="reg-password">Password (minimal 8 karakter)</label>
+    <input id="reg-password" type="password" minlength="8" required placeholder="Minimal 8 karakter">
+    <button class="btn btn-full" type="submit">Daftar sebagai Pembeli</button>
+  </form>
+
+  <p id="role-register-note" class="muted role-note" hidden></p>
+  <button id="show-register" class="auth-switch" type="button">Belum punya akun? Daftar pembeli</button>
+  <button id="show-login" class="auth-switch" type="button" hidden>Kembali ke login</button>
+  <div id="auth-message" class="auth-msg" role="status" aria-live="polite"></div>
+</section>
+
+<section id="app-shell" hidden>
+  <div class="userbar">
+    <div class="userbar-info">
+      <span id="welcome-user" class="userbar-name"></span>
+      <span id="role-user" class="role-badge"></span>
+    </div>
+    <div class="userbar-actions">
+      <button id="profile-button" class="btn-profile-trigger" type="button">👤 Profil</button>
+      <button id="logout-button" class="btn-logout-trigger" type="button">🚪 Keluar</button>
+    </div>
+  </div>
+
+  <div id="buyer-app" hidden>
+    <header class="topbar">
+      <a class="brand" href="#dashboard" data-page="dashboard">🍽️ Kantin Kampus</a>
+      <button id="btn-menu" aria-label="Buka navigasi">☰</button>
+      <nav id="nav">
+        <a href="#dashboard" data-page="dashboard">Dashboard</a>
+        <a href="#menu" data-page="menu">Daftar Menu</a>
+        <a href="#riwayat" data-page="riwayat">Riwayat Pesanan</a>
+        <a href="#profil" data-page="profil">Profil</a>
+        <a href="#keranjang" data-page="keranjang" class="keranjang">🛒 Keranjang (<span id="badge">0</span>)</a>
+      </nav>
+    </header>
+    <main id="konten"><p class="loading">Memuat...</p></main>
+    <footer>© 2026 Kantin Kampus — Kelompok 7</footer>
+  </div>
+
+  <main id="role-dashboard" class="dashboard-wrap" hidden></main>
+
+  <div id="logout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title" hidden>
+    <div class="logout-dialog">
+      <div class="logout-dialog-icon" aria-hidden="true">🚪</div>
+      <h2 id="logout-modal-title">Konfirmasi Logout</h2>
+      <p class="logout-dialog-subtitle">Apakah kamu yakin ingin keluar dari dashboard?</p>
+
+      <div class="logout-account-card">
+        <div class="logout-account-row">
+          <span>Nama Akun</span>
+          <strong id="logout-user-name">-</strong>
+        </div>
+        <div class="logout-account-row">
+          <span>Email</span>
+          <span id="logout-user-email">-</span>
+        </div>
+        <div class="logout-account-row">
+          <span>Peran</span>
+          <span id="logout-user-role" class="role-badge">-</span>
+        </div>
+      </div>
+
+      <p id="logout-extra-note" class="muted logout-note">
+        Sesi kamu akan diakhiri dan kamu akan diarahkan kembali ke halaman login.
+      </p>
+      <p id="logout-error" class="err logout-error" hidden></p>
+
+      <div class="logout-actions">
+        <button id="cancel-logout" class="btn btn-ghost" type="button">Batal, Tetap di Dashboard</button>
+        <button id="confirm-logout" class="btn btn-danger" type="button">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="js/auth.js?v=20261216_2"></script>
+<script src="js/menu-extra.js?v=20261216"></script>
+</body>
+</html>

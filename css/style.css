@@ -1,0 +1,1027 @@
+
+/* ========================================
+   1. VARIABEL WARNA
+======================================== */
+:root {
+    --hijau: #1e7a46;
+    --gelap: #14301f;
+    --muda: #e8f3ec;
+    --oren: #d9730d;
+    --abu: #5b6b61;
+    --merah: #c0392b;
+}
+
+/* ========================================
+   2. PENGATURAN DASAR
+======================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--gelap);
+    background: #fafcfa;
+    line-height: 1.5;
+}
+
+/* ========================================
+   3. HEADER DAN NAVIGASI
+======================================== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0.8rem 1.2rem;
+    background: var(--hijau);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+#btn-menu {
+    display: none;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+#nav a {
+    color: #e8f3ec;
+    text-decoration: none;
+    margin-left: 1.2rem;
+    padding: 0.3rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+#nav a.aktif,
+#nav a:hover {
+    color: #fff;
+    border-color: #fff;
+}
+
+#badge {
+    background: var(--oren);
+    color: #fff;
+    border-radius: 99px;
+    padding: 0 0.5rem;
+    font-size: 0.8rem;
+}
+
+.keranjang {
+    color: #fff;
+    margin-left: 1.2rem;
+}
+
+/* ========================================
+   4. KONTEN UTAMA DAN FOOTER
+======================================== */
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 1.5rem 1.2rem 5rem;
+    min-height: 70vh;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    color: var(--abu);
+    font-size: 0.85rem;
+}
+
+/* ========================================
+   5. HERO / BANNER UTAMA
+======================================== */
+.hero {
+    background: var(--muda);
+    padding: 2.5rem 1.5rem;
+    border-radius: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    margin: 0 0 0.5rem;
+}
+
+/* ========================================
+   6. TOMBOL
+======================================== */
+.btn {
+    display: inline-block;
+    background: var(--hijau);
+    color: #fff;
+    border: 0;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: var(--gelap);
+}
+
+.btn:disabled {
+    background: #b5beb8;
+    cursor: not-allowed;
+}
+
+.btn-ghost {
+    background: #fff;
+    color: var(--hijau);
+    border: 1px solid var(--hijau);
+}
+
+/* ========================================
+   7. INFORMASI DAN STATISTIK
+======================================== */
+.info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.info div {
+    border: 1px solid #d5e2da;
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.info span {
+    display: block;
+    color: var(--abu);
+}
+
+.stat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat div {
+    border: 1px solid #d5e2da;
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+}
+
+.stat b {
+    font-size: 2rem;
+    display: block;
+}
+
+.stat span {
+    color: var(--abu);
+}
+
+/* ========================================
+   8. FORM INPUT DAN SELECT
+======================================== */
+input,
+select {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #b8c8be;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.tools {
+    margin-bottom: 15px; 
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#kategori {
+    margin-top: 15px; 
+}
+
+.tools input {
+    max-width: 320px;
+}
+
+.kecil {
+    width: auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+/* ========================================
+   9. FILTER KATEGORI
+======================================== */
+.chip {
+    border: 1px solid var(--hijau);
+    background: #fff;
+    color: var(--hijau);
+    padding: 0.4rem 0.9rem;
+    border-radius: 99px;
+    cursor: pointer;
+}
+
+.chip.aktif {
+    background: var(--hijau);
+    color: #fff;
+}
+
+/* ========================================
+   10. DAFTAR MENU DAN KARTU MENU
+======================================== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.kartu {
+    border: 1px solid #d5e2da;
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+}
+
+.kartu h3 {
+    margin: 0.4rem 0 0;
+}
+
+.kartu p {
+    margin: 0.3rem 0;
+}
+
+/* Wadah gambar atau ikon menu */
+.foto {
+    font-size: 3rem;
+    text-align: center;
+    background: var(--muda);
+    border-radius: 8px;
+    padding: 0.6rem;
+}
+
+/* Gambar makanan pada kartu menu */
+.gambar-menu {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Wadah gambar pada kartu menu */
+.kartu .foto {
+    width: 100%;
+    height: 170px;
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+/* Harga dan teks pendukung */
+.harga {
+    color: var(--oren);
+    font-weight: 700;
+}
+
+.muted {
+    color: var(--abu);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   11. DETAIL MENU
+======================================== */
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+}
+
+.foto.besar {
+    font-size: 7rem;
+    padding: 2rem;
+}
+
+.foto.besar .gambar-menu {
+    height: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.besar-teks {
+    font-size: 1.6rem;
+}
+
+.kembali {
+    color: var(--hijau);
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+/* ========================================
+   12. KERANJANG DAN TRANSAKSI
+======================================== */
+.cartbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    border-top: 2px solid var(--hijau);
+    padding: 0.7rem 1.2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.dua {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.baris {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e2ebe5;
+}
+
+.baris span {
+    margin-left: auto;
+}
+
+.hapus {
+    border: 0;
+    background: none;
+    color: var(--merah);
+    cursor: pointer;
+}
+
+.total {
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   13. TABEL
+======================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.6rem;
+    border-bottom: 1px solid #e2ebe5;
+}
+
+/* ========================================
+   14. PESAN VALIDASI DAN STATUS
+======================================== */
+.err {
+    color: var(--merah);
+    display: block;
+    font-weight: 400;
+}
+
+.ok {
+    color: var(--hijau);
+    font-weight: 600;
+}
+
+/* ========================================
+   15. EFEK FOKUS
+======================================== */
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #f2b66b;
+}
+
+/* ========================================
+   16. RESPONSIVE UNTUK HP
+======================================== */
+@media (max-width: 700px) {
+    #btn-menu {
+        display: block;
+    }
+
+    #nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+    }
+
+    #nav.buka {
+        display: flex;
+    }
+
+    #nav a {
+        margin: 0.6rem 0 0;
+    }
+
+    .dua,
+    .detail {
+        grid-template-columns: 1fr;
+    }
+
+    .keranjang {
+        margin: 0.6rem 0 0;
+    }
+}
+
+
+
+/* Gambar pada kartu menu */
+.gambar-menu {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Wadah gambar pada kartu menu */
+.kartu .foto {
+  width: 100%;
+  height: 170px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+
+.foto.besar {
+  height: 280px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.foto.besar .gambar-menu {
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Tombol navigasi keranjang */
+.keranjang {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1.2rem;
+    padding: 0.3rem 0;
+}
+
+.keranjang:hover {
+    text-decoration: underline;
+}
+
+#badge {
+    display: inline-block;
+    background: #d9730d;
+    color: #fff;
+    border-radius: 50%;
+    min-width: 22px;
+    padding: 2px 6px;
+    text-align: center;
+    font-size: 0.8rem;
+}
+/* Tambahan halaman keranjang dan checkout */
+.checkout-label { display:block; max-width:420px; margin-top:14px; }
+.checkout-label input,.checkout-label select { margin-top:6px; }
+.keranjang-item { justify-content:space-between; gap:16px; }
+.keranjang-item small { display:block; }
+.pesanan-sukses { background:var(--muda); border:1px solid #b8d8c4; padding:18px; border-radius:10px; }
+button:disabled { opacity:.65; cursor:not-allowed; }
+@media(max-width:520px){ .keranjang-item{align-items:flex-start;} table{font-size:.85rem;} th,td{padding:.45rem;} }
+
+/* ========================================
+   17. AUTENTIKASI, MENU ROLE, DAN DASHBOARD
+   ======================================== */
+#app-shell[hidden],
+#auth-panel[hidden],
+#logout-modal[hidden] {
+    display: none !important;
+}
+
+.auth-wrap {
+    max-width: 480px;
+    margin: 48px auto;
+    padding: 28px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2ebe5;
+}
+
+.auth-wrap h1,
+.auth-subtitle {
+    text-align: center;
+    margin-top: 0;
+}
+
+.auth-subtitle {
+    color: var(--abu);
+    margin-bottom: 1rem;
+}
+
+.auth-wrap label {
+    margin: 12px 0 6px;
+}
+
+.btn-full {
+    margin-top: 16px;
+    width: 100%;
+    padding: 0.75rem 1.1rem;
+    font-weight: 600;
+}
+
+.role-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.role-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 8px;
+    border: 1.5px solid #d5e2da;
+    border-radius: 10px;
+    background: #f7faf8;
+    color: var(--gelap);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.role-tab:hover {
+    border-color: var(--hijau);
+    background: var(--muda);
+}
+
+.role-tab.aktif {
+    background: var(--hijau);
+    border-color: var(--hijau);
+    color: #fff;
+}
+
+.role-tab-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.role-desc {
+    background: var(--muda);
+    color: var(--gelap);
+    border: 1px solid #c9e1d2;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 0 0 10px;
+}
+
+.role-note {
+    text-align: center;
+    margin: 14px 0 0;
+}
+
+.auth-switch {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--hijau);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-switch:hover {
+    background: var(--muda);
+}
+
+.auth-msg {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.92rem;
+    border-radius: 8px;
+    padding: 0;
+}
+
+.auth-msg:not(:empty) {
+    padding: 10px 12px;
+}
+
+.auth-msg-error {
+    background: #fdecea;
+    color: var(--merah);
+    border: 1px solid #f5c6cb;
+}
+
+.auth-msg-success {
+    background: var(--muda);
+    color: var(--hijau);
+    border: 1px solid #b8d8c4;
+}
+
+.auth-msg-info {
+    background: #eef4ff;
+    color: #1d4ed8;
+    border: 1px solid #c7d9ff;
+}
+
+/* Userbar & Dashboard Role */
+.userbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 4%;
+    background: #eef5f0;
+    border-bottom: 1px solid #d5e2da;
+}
+
+.userbar-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.userbar-name {
+    font-weight: 700;
+    color: var(--gelap);
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: var(--muda);
+    color: var(--hijau);
+    border: 1px solid #b8d8c4;
+}
+
+.btn-logout-trigger {
+    padding: 7px 14px;
+    border: 1px solid #e0b4b0;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--merah);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-logout-trigger:hover {
+    background: #fdecea;
+}
+
+.userbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-profile-trigger {
+    padding: 7px 14px;
+    border: 1px solid #b8d8c4;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--hijau);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-profile-trigger:hover {
+    background: var(--muda);
+}
+
+.dashboard-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.dashboard-tab {
+    padding: 8px 16px;
+    border: 1px solid #c9dcd0;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--gelap);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dashboard-tab.aktif {
+    background: var(--hijau);
+    border-color: var(--hijau);
+    color: #fff;
+}
+
+.profile-card {
+    background: #fff;
+    border: 1px solid #d5e2da;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2ebe5;
+    margin-bottom: 16px;
+}
+
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--hijau);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.profile-header h3 {
+    margin: 0 0 4px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.profile-item {
+    background: #f7faf8;
+    border: 1px solid #e2ebe5;
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+.profile-item span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--abu);
+    margin-bottom: 4px;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e2ebe5;
+}
+
+.dashboard-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1.5rem 1.2rem 4rem;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--muda);
+    padding: 1.25rem 1.4rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.dashboard-header h2 {
+    margin: 0 0 4px;
+}
+
+.dashboard-header p {
+    margin: 0;
+    color: var(--abu);
+}
+
+.role-card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 14px 0;
+    border: 1px solid #d5e2da;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+.role-card h3 {
+    margin-top: 0;
+}
+
+.role-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.role-form-grid label {
+    margin-bottom: 0;
+}
+
+.role-form-grid input,
+.role-form-grid select {
+    margin-top: 4px;
+}
+
+.role-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.order-action-cell {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 210px;
+}
+
+.order-action-cell select {
+    width: auto;
+    flex: 1;
+    padding: 0.4rem 0.5rem;
+}
+
+.btn-sm {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.9rem;
+}
+
+.btn-danger {
+    background: var(--merah);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #962d22;
+}
+
+.foto-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: var(--muda);
+    font-size: 3rem;
+}
+
+/* Modal Konfirmasi Logout di Dashboard */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 48, 31, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+}
+
+.logout-dialog {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border: 1px solid #d5e2da;
+}
+
+.logout-dialog-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #fdecea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+}
+
+.logout-dialog h2 {
+    margin: 0 0 6px;
+}
+
+.logout-dialog-subtitle {
+    margin: 0 0 16px;
+    color: var(--abu);
+}
+
+.logout-account-card {
+    background: #f7faf8;
+    border: 1px solid #d5e2da;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.logout-account-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 0.92rem;
+}
+
+.logout-account-row span:first-child {
+    color: var(--abu);
+}
+
+.logout-note {
+    margin: 0 0 14px;
+}
+
+.logout-error {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+}
+
+.logout-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+@media (max-width: 480px) {
+    .auth-wrap {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    .logout-actions {
+        grid-template-columns: 1fr;
+    }
+}
